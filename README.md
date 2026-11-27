@@ -15,6 +15,7 @@
   <img src="https://img.shields.io/badge/Docker-Compose-0f766e?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Compose">
   <img src="https://img.shields.io/badge/xUnit-37_tests-134e4a?style=for-the-badge" alt="xUnit, 37 tests">
   <img src="https://img.shields.io/badge/University-project-ccfbf1?style=for-the-badge" alt="University project">
+  <a href="https://github.com/tworekrobert/vaccination-programme-planner/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tworekrobert/vaccination-programme-planner/ci.yml?branch=main&style=for-the-badge&label=tests" alt="Tests"></a>
 </p>
 
 <p>
