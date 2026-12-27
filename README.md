@@ -9,8 +9,8 @@
   <img src="https://img.shields.io/badge/ASP.NET_Core-Web_API-0f766e?style=for-the-badge&logo=dotnet&logoColor=white" alt="ASP.NET Core Web API">
   <img src="https://img.shields.io/badge/EF_Core-10-134e4a?style=for-the-badge&logo=dotnet&logoColor=white" alt="Entity Framework Core 10">
   <img src="https://img.shields.io/badge/PostgreSQL-16-0f766e?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL 16">
-  <img src="https://img.shields.io/badge/Angular-20-134e4a?style=for-the-badge&logo=angular&logoColor=white" alt="Angular 20">
-  <img src="https://img.shields.io/badge/TypeScript-5.8-0f766e?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.8">
+  <img src="https://img.shields.io/badge/Angular-22-134e4a?style=for-the-badge&logo=angular&logoColor=white" alt="Angular 22">
+  <img src="https://img.shields.io/badge/TypeScript-6.0-0f766e?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 6.0">
   <img src="https://img.shields.io/badge/HL7_FHIR-R4-134e4a?style=for-the-badge" alt="HL7 FHIR R4">
   <img src="https://img.shields.io/badge/Docker-Compose-0f766e?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Compose">
   <img src="https://img.shields.io/badge/xUnit-37_tests-134e4a?style=for-the-badge" alt="xUnit, 37 tests">
@@ -104,7 +104,7 @@ The password for every account is **`Demo123!`**. The login screen also has one-
 
 ### Running without Docker
 
-Needs the .NET 10 SDK, Node.js 22 and a PostgreSQL database (for example `docker compose up db hapi`).
+Needs the .NET 10 SDK, Node.js 22 (22.22.3 or newer) and a PostgreSQL database (for example `docker compose up db hapi`).
 
 ```bash
 dotnet run --project src/VaxPlan.Api   # API on http://localhost:5080
@@ -195,7 +195,7 @@ vaccination-programme-planner/
 | --- | --- |
 | Backend | C# and ASP.NET Core 10 Web API, Entity Framework Core 10, PostgreSQL 16. |
 | Auth | JWT with roles: patient, nurse, doctor, administrator. |
-| Frontend | Angular 20 with standalone components and signals, plain CSS. |
+| Frontend | Angular 22 with standalone components and signals, plain CSS. |
 | Standards | HL7 FHIR R4, CVX vaccine codes, ICD-10, LOINC, PESEL OID. |
 | FHIR server | HAPI FHIR in a container, used as the export target. |
 | Tests | xUnit with EF Core InMemory, 37 tests. |
