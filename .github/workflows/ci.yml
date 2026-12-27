@@ -2,7 +2,7 @@ name: ci
 
 on:
   push:
-    branches: [main]
+    branches: [main, chore/angular-22-checks]
   pull_request:
     branches: [main]
 
@@ -15,6 +15,7 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - run: dotnet restore VaxPlan.sln
+      - run: dotnet list VaxPlan.sln package --vulnerable --include-transitive
       - run: dotnet build VaxPlan.sln --no-restore -c Release
       - run: dotnet test VaxPlan.sln --no-build -c Release
 
@@ -31,6 +32,7 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
+      - run: npm audit
       - run: npm run build
 
   docker:
@@ -38,3 +40,39 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose build api web
+
+  walk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: new }
+      - uses: actions/checkout@v4
+        with: { path: old, ref: main }
+      - run: |
+          cp -r new/chk chk && cd chk && npm init -y >/dev/null && npm i playwright pngjs pixelmatch >/dev/null && npx playwright install --with-deps chromium >/dev/null
+      - run: |
+          set -e
+          for v in old new; do
+            echo "=== $v"
+            (cd $v && docker compose -p vax up --build -d >/dev/null 2>&1)
+            for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:8080/ && curl -sf -o /dev/null -X POST http://localhost:8080/api/auth/login -H 'Content-Type: application/json' -d '{"email":"admin@vaxplan.local","password":"Demo123!"}' && break; sleep 3; done
+            for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:8090/fhir/metadata && break; sleep 3; done
+            (cd chk && node walk.mjs $v)
+            (cd $v && docker compose -p vax down -v >/dev/null 2>&1)
+          done
+          cd chk && node compare.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screens, path: "chk/*/*.png" }
+
+  dev-server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - working-directory: web
+        run: |
+          npm install && git diff --exit-code package-lock.json
+          npm start > s.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:4200/ | grep app-root && exit 0; sleep 2; done; cat web/s.log; exit 1
