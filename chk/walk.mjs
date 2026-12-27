@@ -5,7 +5,7 @@ const out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
 const b = await chromium.launch();
 const problems = [];
 let page;
-const shot = async (n) => { await page.waitForLoadState('networkidle'); await page.evaluate(() => document.fonts.ready); await page.screenshot({ path: `${out}/${n}.png`, fullPage: true }); };
+const shot = async (n) => { await page.waitForTimeout(1500); await page.evaluate(() => document.fonts.ready); await page.screenshot({ path: `${out}/${n}.png`, fullPage: true }); };
 const ok = (m) => console.log('ok', m);
 const see = async (t) => page.getByText(t).first().waitFor({ timeout: 8000 });
 const btn = (n) => page.getByRole('button', { name: n, exact: true });
@@ -31,7 +31,7 @@ await page.locator('tbody tr.clickable').first().click(); await page.locator('ta
 await btn('Pokaż zasoby FHIR').click(); await page.locator('pre.json').waitFor(); await btn('Ukryj zasoby').click(); await page.locator('pre.json').waitFor({ state: 'detached' }); ok('fhir shown and hidden');
 await btn('Eksportuj do HAPI FHIR').click(); await page.locator('.message.export').waitFor({ timeout: 60000 }); await btn('Eksportuj do HAPI FHIR').waitFor(); ok('export result: ' + (await page.locator('.message.export').innerText()));
 await nav('Przypomnienia'); await see('pozycji'); await shot('reminders');
-await btn('Zaległe').click(); await page.waitForLoadState('networkidle'); assert(!(await page.locator('tbody .status.DueSoon').count())); ok('reminder filter');
+await btn('Zaległe').click(); await page.waitForFunction(() => !document.querySelector('tbody .status.DueSoon') && document.querySelector('tbody .status.Overdue')); ok('reminder filter');
 await nav('Realizacja programu'); await see('Podano'); await shot('reports');
 await page.fill('[name=from]', '2026-06-01'); await btn('Przelicz').click(); await see('Od 01.06.2026'); ok('report recalculated');
 await nav('Kalendarz szczepień'); await page.locator('tbody tr').first().waitFor(); await shot('vaccines');
