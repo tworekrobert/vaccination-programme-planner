@@ -53,7 +53,7 @@ await page.locator('ul.todo').getByRole('button', { name: 'Zarejestruj' }).first
 await page.locator('form#register').waitFor();
 await page.locator('[name=vaccine]').selectOption({ index: 1 }); assert.equal(await page.locator('[name=dose] option:checked').innerText(), '1'); ok('vaccine select resets dose');
 await btn('Anuluj').click(); await page.locator('button.dose').first().click();
-await page.fill('[name=lot]', 'LOT123'); await btn('Zapisz szczepienie').click(); await see('Zapisano szczepienie'); await page.getByRole('cell', { name: 'LOT123' }).waitFor(); ok('dose registered from grid');
+await page.fill('[name=lot]', 'LOT123'); await btn('Zapisz szczepienie').click(); await see('Zapisano szczepienie'); await page.getByRole('cell', { name: 'LOT123', exact: true }).waitFor(); ok('dose registered from grid');
 await btn('Oznacz jako błędny').first().click(); await see('Wpis oznaczono jako błędny'); await see('wpis błędny'); ok('entry marked wrong');
 await nav('Przypomnienia'); await btn('Wyślij e-maile teraz').click(); await see(/Wysłano \d+ e-maili/); ok('reminders sent');
 
