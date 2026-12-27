@@ -62,6 +62,6 @@ await page.locator('[name=role]').selectOption({ label: 'Pacjent' }).catch(() =>
 await page.fill('[name=email]', 'nowa@vaxplan.local'); await page.fill('[name=name]', 'Nowa Osoba'); await page.fill('[name=password]', 'Demo1234!');
 await btn('Utwórz konto').click(); await page.getByRole('cell', { name: 'nowa@vaxplan.local' }).waitFor(); await page.waitForTimeout(300); assert.equal(await page.inputValue('[name=email]'), ''); ok('account created, form cleared');
 const r = page.locator('tr', { hasText: 'nowa@vaxplan.local' }); await r.getByRole('button', { name: 'Zablokuj' }).click(); await r.getByText('zablokowane').waitFor(); ok('account blocked');
-await nav('Rejestr dostępu'); await page.locator('tbody tr').first().waitFor(); await btn('Starsze').click(); await page.waitForTimeout(500); assert(await btn('Nowsze').isEnabled()); ok('audit paging');
+await nav('Rejestr dostępu'); await page.locator('tbody tr').first().waitFor(); await page.fill('[name=path]', '/api/reminders/send'); await btn('Filtruj').click(); await page.waitForFunction(() => { const r = [...document.querySelectorAll('tbody tr')]; return r.length && r.every((x) => x.innerText.includes('/api/reminders/send')); }); ok('audit filter');
 await b.close();
 assert.deepEqual(problems, []); ok('no console errors');
